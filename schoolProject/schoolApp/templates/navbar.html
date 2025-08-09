@@ -1,0 +1,34 @@
+      <!-- Nav Links -->
+      
+      {% if request.user.user_types == 'Admin' %}
+        <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <!-- Teacher -->
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'teacherList' %}">Teacher</a>
+          </li>
+
+      {% elif request.user.user_types == 'Teacher' %}
+                   <!-- Student -->
+          <li class="nav-item">
+            <a class="nav-link" href="#">Student</a>
+          </li>
+      {% endif %}
+        
+
+          <!-- My Profile Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown">
+              <i class="bi bi-person-circle me-1"></i>My Profile
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+              <li><a class="dropdown-item" href="{% url 'profile' %}">Profile</a></li>
+              <li><a class="dropdown-item" href="#">Change Password</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-danger" href="{% url 'logoutPage' %}">Logout</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
